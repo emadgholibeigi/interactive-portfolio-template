@@ -1,0 +1,645 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ language_code }}" dir="{{ direction }}" class="no-js">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#dff5ff">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="{{ resume.meta.description }}">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="{{ resume.meta.title }}">
+    <meta property="og:description" content="{{ resume.meta.description }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ og_image_url }}">
+    <meta property="og:locale" content="{% if language_code == 'fa' %}fa_IR{% else %}en_US{% endif %}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ resume.meta.title }}">
+    <meta name="twitter:description" content="{{ resume.meta.description }}">
+    <meta name="twitter:image" content="{{ og_image_url }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="alternate" hreflang="fa" href="{{ fa_url }}">
+    <link rel="alternate" hreflang="en" href="{{ en_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ fa_url }}">
+    <link rel="icon" href="{% static 'portfolio/assets/favicon.svg' %}" type="image/svg+xml">
+    <link rel="preload" as="image" href="{% static 'portfolio/assets/smart-city-v3.png' %}">
+    <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'portfolio/css/cinema.css' %}">
+    <title>{{ resume.meta.title }}</title>
+    <script type="application/ld+json">{{ structured_data_json|safe }}</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+</head>
+<body data-lang="{{ language_code }}" data-dir="{{ direction }}">
+    <a class="skip-link" href="#classic-resume">{{ resume.ui.skip_to_resume }}</a>
+
+    <header class="topbar" aria-label="{{ resume.ui.primary_navigation }}">
+        <a class="brand" href="/{{ language_code }}/" aria-label="{{ resume.profile.name }}">
+            <span class="brand__mark" aria-hidden="true">PT</span>
+            <span class="brand__copy">
+                <strong>{{ resume.profile.name }}</strong>
+                <small>{{ resume.profile.title }}</small>
+            </span>
+        </a>
+
+        <div class="topbar__status" aria-label="{{ resume.ui.system_status }}">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{% if language_code == 'fa' %}شهر هوشمند آنلاین است{% else %}SMART CITY ONLINE{% endif %}</span>
+        </div>
+
+        <nav class="topbar__actions" aria-label="{{ resume.ui.quick_actions }}">
+            <button class="icon-button topbar__map" type="button" data-action="open-map" aria-label="{{ resume.ui.open_map }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 5-2 8 3 5-2v13l-5 2-8-3-5 2V6Zm5-2v13m8-10v13"/></svg>
+                <span class="topbar__map-copy">{% if language_code == 'fa' %}نقشه شهر{% else %}CITY MAP{% endif %}</span>
+                <kbd class="control-chip--desktop">M</kbd>
+            </button>
+            <button class="icon-button topbar__help" type="button" data-action="show-onboarding" aria-label="{% if language_code == 'fa' %}نمایش راهنمای بازی{% else %}Show game guide{% endif %}">?</button>
+            <a class="language-switch" href="{% if language_code == 'fa' %}/en/{% else %}/fa/{% endif %}" hreflang="{% if language_code == 'fa' %}en{% else %}fa{% endif %}">
+                {% if language_code == 'fa' %}<span lang="en" dir="ltr">EN</span>{% else %}<span lang="fa" dir="rtl">فا</span>{% endif %}
+            </a>
+            <button class="button button--quiet button--compact" type="button" data-action="open-resume">
+                {{ resume.ui.classic_resume }}
+            </button>
+        </nav>
+    </header>
+
+    <main id="game-shell" class="game-shell">
+        <div class="daylight-atmosphere" aria-hidden="true">
+            <span class="daylight-atmosphere__sun"></span>
+            <span class="daylight-atmosphere__horizon"></span>
+        </div>
+        <img class="world-poster" src="{% static 'portfolio/assets/smart-city-v3.png' %}" data-fallback-poster="{% static 'portfolio/assets/world-campus-v2.png' %}" alt="" width="1672" height="941" fetchpriority="high">
+        <canvas id="world-canvas" tabindex="0" aria-label="{{ resume.ui.world_canvas_label }}"></canvas>
+        <div class="world-vignette" aria-hidden="true"></div>
+        <div class="world-grain" aria-hidden="true"></div>
+
+        <section id="boot-screen" class="boot-screen" aria-labelledby="boot-title">
+            <div class="boot-screen__glow" aria-hidden="true"></div>
+            <div class="boot-layout">
+                <div class="boot-card">
+                    <div class="boot-card__eyebrow">
+                        <span class="live-badge"><i aria-hidden="true"></i>{% if language_code == 'fa' %}شبکه شهر پایدار است{% else %}CITY NETWORK STABLE{% endif %}</span>
+                        <span>{% if language_code == 'fa' %}یک بازی رزومه‌ای واقعی{% else %}A PLAYABLE PROFESSIONAL STORY{% endif %}</span>
+                    </div>
+                    <p class="boot-card__campaign">{% if language_code == 'fa' %}تجربهٔ تعاملی نمونه‌کار{% else %}INTERACTIVE PORTFOLIO EXPERIENCE{% endif %}</p>
+                    <h1 id="boot-title">{% if language_code == 'fa' %}شهر سه‌بعدی نمونه‌کار{% else %}EXPLORE THE PORTFOLIO CITY{% endif %}</h1>
+                    <p class="boot-card__promise">{% if language_code == 'fa' %}از دروازه شروع کن و راهروی نور را تا مرحله بعد دنبال کن؛ مسیر همیشه اختیاری است.{% else %}Start at the gateway and follow the light corridor to each stage—the route is always optional.{% endif %}</p>
+                    <p class="boot-card__identity">{{ resume.profile.name }} <span aria-hidden="true">//</span> {{ resume.profile.title }}</p>
+                    <p class="boot-card__lead">{% if language_code == 'fa' %}شهر سه‌بعدی را کاوش کن، فعالیت‌های نمونه را انجام بده و بخش‌های نمونه‌کار خودت را به قالب اضافه کن.{% else %}Explore the 3D city, try the sample activities, and add your portfolio content to the template.{% endif %}</p>
+
+                    <div class="boot-card__signals" aria-label="{{ resume.ui.highlights }}">
+                        {% for stat in resume.stats|slice:':3' %}
+                            <span><strong>{{ stat.value }}</strong>{{ stat.label }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <div class="city-stage-preview" aria-label="{% if language_code == 'fa' %}مراحل شهر{% else %}City stages{% endif %}">
+                        <span><i aria-hidden="true">⚽</i>{% if language_code == 'fa' %}استادیوم{% else %}Stadium{% endif %}</span>
+                        <span><i aria-hidden="true">🚘</i>{% if language_code == 'fa' %}رانندگی شهری{% else %}City Drive{% endif %}</span>
+                        <span><i aria-hidden="true">✚</i>{% if language_code == 'fa' %}مرکز خدمات{% else %}Service Center{% endif %}</span>
+                        <span><i aria-hidden="true">◉</i>{% if language_code == 'fa' %}آزمایشگاه بصری{% else %}Visual Lab{% endif %}</span>
+                        <span><i aria-hidden="true">♙</i>{% if language_code == 'fa' %}کارگاه مهارت‌ها{% else %}Skills Studio{% endif %}</span>
+                        <span><i aria-hidden="true">▰</i>{% if language_code == 'fa' %}مترو و پشت‌بام{% else %}Metro & Rooftops{% endif %}</span>
+                    </div>
+
+                    <div class="boot-card__mode-label">
+                        <span>{% if language_code == 'fa' %}حالت بازی را انتخاب کن{% else %}CHOOSE YOUR PLAY MODE{% endif %}</span>
+                        <i aria-hidden="true"></i>
+                    </div>
+                    <div class="boot-card__actions">
+                        <button id="start-tour" class="button button--primary button--play" type="button">
+                            <span class="play-icon" aria-hidden="true"></span>
+                            <span class="button__copy">
+                                <strong>{% if language_code == 'fa' %}ورود به شهر{% else %}ENTER THE CITY{% endif %}</strong>
+                                <small>{% if language_code == 'fa' %}کمپین مرحله‌ای با راهنمای کامل{% else %}Guided, stage-based campaign{% endif %}</small>
+                            </span>
+                        </button>
+                        <button id="start-explore" class="button button--glass button--mode" type="button">
+                            <span class="mode-icon" aria-hidden="true">⌁</span>
+                            <span class="button__copy">
+                                <strong>{% if language_code == 'fa' %}گشت آزاد{% else %}FREE ROAM{% endif %}</strong>
+                                <small>{% if language_code == 'fa' %}شهر را بدون ترتیب کشف کن{% else %}Explore without a fixed order{% endif %}</small>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="boot-card__footer">
+                        <div class="boot-card__hint">
+                            <span class="control-chip control-chip--desktop"><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> {{ resume.ui.move }}</span>
+                            <span class="control-chip control-chip--desktop"><span class="mouse-icon" aria-hidden="true"></span> {{ resume.ui.look }}</span>
+                            <span class="control-chip control-chip--desktop"><kbd>SPACE</kbd>{% if language_code == 'fa' %} پرش{% else %} Jump{% endif %}</span>
+                            <span class="control-chip control-chip--desktop control-chip--map"><kbd>M</kbd>{% if language_code == 'fa' %} نقشه شهر{% else %} City map{% endif %}</span>
+                            <span class="control-chip control-chip--touch">{{ resume.ui.touch_hint }}</span>
+                        </div>
+                        <button id="open-resume" class="button button--text" type="button" data-action="open-resume">
+                            {{ resume.ui.open_classic }} <span aria-hidden="true">↗</span>
+                        </button>
+                    </div>
+                    <p class="boot-card__notice"><span aria-hidden="true">✓</span> {{ resume.ui.no_content_locked }}</p>
+                </div>
+
+                <aside class="mission-brief" aria-label="{% if language_code == 'fa' %}شبکه مراحل شهر{% else %}City mission network{% endif %}">
+                    <header class="mission-brief__header">
+                        <span>{% if language_code == 'fa' %}شبکه مراحل شهر{% else %}CITY MISSION NETWORK{% endif %}</span>
+                        <b>06</b>
+                    </header>
+                    <div class="mission-brief__world">
+                        <span class="mission-orbit" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <div><strong>0/6</strong><small>{% if language_code == 'fa' %}سامانه فعال شده{% else %}SYSTEMS ACTIVATED{% endif %}</small></div>
+                    </div>
+                    <p class="mission-brief__objective">{% if language_code == 'fa' %}هر منطقه یک فعالیت نمونه دارد؛ شهر را کاوش کن، چالش‌ها را امتحان کن و اطلاعات خودت را در بخش‌های نمونه‌کار قرار بده.{% else %}Each district offers a sample activity. Explore the city, try the challenges, and add your own content to the portfolio sections.{% endif %}</p>
+                    <ol class="mission-brief__steps">
+                        <li><span>01</span>{% if language_code == 'fa' %}چالش مدیریت تیم نمونه را انجام بده{% else %}Try the sample team challenge{% endif %}</li>
+                        <li><span>02</span>{% if language_code == 'fa' %}مسیر شهر را با خودرو طی کن{% else %}Drive along the city route{% endif %}</li>
+                        <li><span>03</span>{% if language_code == 'fa' %}دو تصویر نمونه را مقایسه کن{% else %}Compare two sample images{% endif %}</li>
+                        <li><span>04</span>{% if language_code == 'fa' %}چالش خط داده و مسیر مترو را امتحان کن{% else %}Try the data pipeline and metro challenges{% endif %}</li>
+                    </ol>
+                    <div class="mission-brief__ready"><i aria-hidden="true"></i>{% if language_code == 'fa' %}بدون دانلود · اجرای فوری{% else %}NO DOWNLOAD · INSTANT PLAY{% endif %}</div>
+                </aside>
+            </div>
+        </section>
+
+        <section id="hud" class="hud" aria-label="{{ resume.ui.game_hud }}" hidden>
+            <div class="hud__mission glass-panel" role="status" aria-live="polite">
+                <div class="hud__mission-top">
+                    <span class="hud__label">{% if language_code == 'fa' %}مرحله فعال{% else %}ACTIVE STAGE{% endif %}</span>
+                    <span class="hud__live"><i aria-hidden="true"></i>LIVE</span>
+                </div>
+                <div id="mission-stage-tracker" class="mission-stage-tracker" aria-label="{% if language_code == 'fa' %}پیشرفت مراحل شهر{% else %}City stage progress{% endif %}">
+                    <span class="mission-stage-tracker__index"><b id="mission-stage-current">01</b>/<span id="mission-stage-total">06</span></span>
+                    <span class="mission-stage-tracker__copy"><small id="mission-stage-state">{% if language_code == 'fa' %}در حال راه‌یابی{% else %}NAVIGATING{% endif %}</small><strong id="mission-stage-title">{% if language_code == 'fa' %}ورود به مرکز شهر{% else %}Enter the city core{% endif %}</strong></span>
+                    <span class="mission-stage-tracker__rail" aria-hidden="true"><i data-stage-marker="1" class="is-active"></i><i data-stage-marker="2"></i><i data-stage-marker="3"></i><i data-stage-marker="4"></i><i data-stage-marker="5"></i><i data-stage-marker="6"></i></span>
+                </div>
+                <strong id="mission-label">{{ resume.ui.reach_first_zone }}</strong>
+                <div class="hud__progress-row">
+                    <span class="hud__progress"><span id="progress-current">0</span>/<span id="progress-total">6</span> {{ resume.ui.evidence_modules }}</span>
+                    <span class="mission-meter" aria-hidden="true"><i id="mission-progress-bar"></i></span>
+                    <span id="xp-counter" class="hud__xp" aria-label="Experience points">000 XP</span>
+                </div>
+            </div>
+
+            <div class="hud__compass glass-panel" aria-label="{{ resume.ui.compass }}">
+                <span class="compass-tick">W</span>
+                <span class="compass-track"><i id="compass-needle"></i></span>
+                <span class="compass-tick">E</span>
+            </div>
+
+            <button id="hud-map-button" class="hud__map glass-panel" type="button" data-action="open-map" aria-label="{{ resume.ui.open_map }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 5-2 8 3 5-2v13l-5 2-8-3-5 2V6Zm5-2v13m8-10v13"/></svg>
+                <span class="hud__map-copy"><strong>{% if language_code == 'fa' %}نقشه شهر{% else %}CITY MAP{% endif %}</strong><small>{% if language_code == 'fa' %}مسیر و سفر سریع{% else %}Route & fast travel{% endif %}</small></span>
+                <kbd class="control-chip--desktop">M</kbd>
+            </button>
+
+            <button id="guidance-toggle" class="hud__guide glass-panel" type="button" data-game-action="guidance-toggle" data-ui-bridge="true" aria-pressed="true" aria-label="{{ resume.ui.light_corridor }}">
+                <span class="hud__guide-icon" aria-hidden="true">➜</span>
+                <span class="hud__guide-copy"><strong>{{ resume.ui.light_corridor }}</strong><small id="guidance-toggle-state">{{ resume.ui.light_corridor_on }}</small></span>
+                <kbd class="control-chip--desktop">L</kbd>
+            </button>
+
+            <button class="hud__help glass-panel" type="button" data-action="show-onboarding" aria-label="{% if language_code == 'fa' %}راهنمای کنترل‌ها{% else %}Controls guide{% endif %}"><span aria-hidden="true">?</span><small>{% if language_code == 'fa' %}راهنما{% else %}GUIDE{% endif %}</small></button>
+
+            <div class="hud__game-stats glass-panel" aria-label="{% if language_code == 'fa' %}امتیاز بازی{% else %}Game score{% endif %}">
+                <span class="hud-stat"><small>{% if language_code == 'fa' %}امتیاز{% else %}SCORE{% endif %}</small><strong id="score-value">000000</strong></span>
+                <span class="hud-stat hud-stat--combo"><small>{% if language_code == 'fa' %}ضریب{% else %}COMBO{% endif %}</small><strong id="combo-value">×1</strong></span>
+                <span class="hud-stat"><small>{% if language_code == 'fa' %}ماژول{% else %}MODULES{% endif %}</small><strong id="shard-count">0</strong></span>
+            </div>
+            <div class="hud__timer glass-panel"><span>{% if language_code == 'fa' %}زمان شهر{% else %}CITY TIME{% endif %}</span><strong id="mission-timer">00:00</strong></div>
+            <div class="hud__stamina glass-panel"><span>{% if language_code == 'fa' %}انرژی{% else %}ENERGY{% endif %}</span><i aria-hidden="true"><b id="stamina-bar"></b></i></div>
+
+            <div id="crosshair" class="crosshair" aria-hidden="true"><i></i></div>
+            <div id="interaction-prompt" class="interaction-prompt" role="status" aria-live="polite" hidden>
+                <kbd class="control-chip--desktop">E</kbd>
+                <span>{{ resume.ui.interact }}</span>
+            </div>
+
+            <div id="vehicle-prompt" class="vehicle-prompt glass-panel" role="status" aria-live="polite" aria-hidden="true" hidden>
+                <button id="enter-vehicle" class="vehicle-prompt__action" type="button" data-action="enter-vehicle"><kbd>F</kbd><strong id="vehicle-prompt-text">{% if language_code == 'fa' %}سوار خودرو شو{% else %}Enter vehicle{% endif %}</strong></button>
+                <span class="vehicle-prompt__camera control-chip--desktop"><kbd>C</kbd>{% if language_code == 'fa' %} تغییر دوربین{% else %} Change camera{% endif %}</span>
+            </div>
+        </section>
+
+        <section id="vehicle-dashboard" class="vehicle-hud" aria-label="{% if language_code == 'fa' %}اطلاعات رانندگی{% else %}Driving information{% endif %}" aria-hidden="true" hidden>
+            <div class="vehicle-speedometer glass-panel">
+                <span class="vehicle-speedometer__arc" aria-hidden="true"><i id="vehicle-speed-needle"></i></span>
+                <span class="vehicle-speedometer__value"><strong id="vehicle-speed">000</strong><small>km/h</small></span>
+            </div>
+            <div class="vehicle-objective glass-panel" role="status" aria-live="polite">
+                <span class="vehicle-objective__kicker">{% if language_code == 'fa' %}مرحله رانندگی هوشمند · road{% else %}SMART DRIVE STAGE · road{% endif %}</span>
+                <strong id="vehicle-objective-title">{% if language_code == 'fa' %}تابلوهای مسیر را شناسایی کن{% else %}Recognize signs along the route{% endif %}</strong>
+                <div class="vehicle-objective__stats">
+                    <span><small>{% if language_code == 'fa' %}تابلوهای شناسایی‌شده{% else %}SIGNS RECOGNIZED{% endif %}</small><b><i id="vehicle-signs-current">0</i>/<i id="vehicle-signs-total">8</i></b></span>
+                    <span><small>{% if language_code == 'fa' %}پیشرفت مسیر{% else %}ROUTE PROGRESS{% endif %}</small><b id="vehicle-route-percent">0%</b></span>
+                </div>
+                <span class="vehicle-route-meter" aria-hidden="true"><i id="vehicle-route-progress"></i></span>
+            </div>
+            <div class="vehicle-actions glass-panel">
+                <button id="camera-toggle" type="button" data-game-action="camera-toggle" data-ui-bridge="true" aria-label="{% if language_code == 'fa' %}تغییر زاویه دوربین{% else %}Change camera view{% endif %}"><span aria-hidden="true">◉</span><small>{% if language_code == 'fa' %}دوربین{% else %}CAMERA{% endif %}</small><kbd class="control-chip--desktop">C</kbd></button>
+                <button id="exit-vehicle" type="button" data-game-action="exit-vehicle" data-ui-bridge="true"><span aria-hidden="true">↗</span><small>{% if language_code == 'fa' %}پیاده شو{% else %}EXIT{% endif %}</small><kbd class="control-chip--desktop">F</kbd></button>
+            </div>
+        </section>
+        <div id="vehicle-hud" class="vehicle-hud-bridge" aria-hidden="true" hidden></div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+        <section id="dossier" class="dossier glass-panel" aria-labelledby="dossier-title" aria-hidden="true">
+            <header class="panel-header">
+                <div>
+                    <span class="panel-kicker">{{ resume.ui.evidence_file }}</span>
+                    <h2 id="dossier-title">{{ resume.ui.zone_details }}</h2>
+                </div>
+                <button id="dossier-close" class="icon-button" type="button" aria-label="{{ resume.ui.close }}">×</button>
+            </header>
+            <div id="dossier-body" class="dossier__body"></div>
+        </section>
+
+        <section id="map-panel" class="map-panel glass-panel" aria-labelledby="map-title" aria-hidden="true" tabindex="-1">
+            <header class="panel-header">
+                <div>
+                    <span class="panel-kicker">{% if language_code == 'fa' %}شبکه حمل‌ونقل و مأموریت‌ها{% else %}TRANSIT & MISSION NETWORK{% endif %}</span>
+                    <h2 id="map-title">{% if language_code == 'fa' %}نقشه شهر هوشمند{% else %}SMART CITY MAP{% endif %}</h2>
+                </div>
+                <div class="map-panel__header-actions"><span class="map-shortcut control-chip--desktop"><kbd>M</kbd>{% if language_code == 'fa' %} باز/بستن نقشه{% else %} Open/close map{% endif %}</span><button id="map-close" class="icon-button" type="button" aria-label="{{ resume.ui.close }}">×</button></div>
+            </header>
+            <p class="panel-intro">{% if language_code == 'fa' %}مقصد را انتخاب کن تا مسیر روی HUD مشخص شود؛ سفر سریع برای مناطق کشف‌شده فعال است.{% else %}Choose a destination to pin it to your HUD. Fast travel is available for discovered districts.{% endif %}</p>
+            <div class="map-dashboard">
+                <article class="map-active-card">
+                    <span>{% if language_code == 'fa' %}مقصد فعال{% else %}ACTIVE DESTINATION{% endif %}</span>
+                    <strong id="map-active-destination">{% if language_code == 'fa' %}مرکز شهر{% else %}City Core{% endif %}</strong>
+                    <small id="map-active-status">{% if language_code == 'fa' %}مسیر آماده است{% else %}Route ready{% endif %}</small>
+                </article>
+                <article class="map-progress-card">
+                    <span>{% if language_code == 'fa' %}تکمیل شهر{% else %}CITY COMPLETION{% endif %}</span>
+                    <strong><i id="map-stage-current">0</i>/<i id="map-stage-total">6</i></strong>
+                    <span class="map-progress-meter" aria-hidden="true"><i id="map-stage-progress"></i></span>
+                </article>
+            </div>
+            <div id="map-legend" class="map-legend" aria-label="{% if language_code == 'fa' %}راهنمای علائم نقشه{% else %}Map legend{% endif %}">
+                <span><i class="map-legend__marker map-legend__marker--active" aria-hidden="true"></i>{% if language_code == 'fa' %}مقصد فعال{% else %}Active destination{% endif %}</span>
+                <span><i class="map-legend__marker map-legend__marker--complete" aria-hidden="true"></i>{% if language_code == 'fa' %}مرحله کامل{% else %}Stage complete{% endif %}</span>
+                <span><i class="map-legend__marker map-legend__marker--locked" aria-hidden="true"></i>{% if language_code == 'fa' %}کشف‌نشده{% else %}Undiscovered{% endif %}</span>
+                <span><i class="map-legend__line" aria-hidden="true"></i>{% if language_code == 'fa' %}مترو و سفر سریع{% else %}Metro & fast travel{% endif %}</span>
+            </div>
+            <div id="map-list" class="map-list"></div>
+            <details class="map-cinema-library">
+                <summary><span aria-hidden="true">▶</span><strong>{{ resume.ui.project_cinema }}</strong><small>{% if language_code == 'fa' %}۱۴ انیمیشن کوتاه درباره پروژه‌ها{% else %}14 short project animations{% endif %}</small></summary>
+                <div class="map-cinema-library__grid">
+                    {% for project in resume.projects %}
+                        <button type="button" data-action="open-project-cinema" data-project-id="{{ project.id }}"><span>{{ forloop.counter|stringformat:'02d' }}</span>{{ project.title }}</button>
+                    {% endfor %}
+                </div>
+            </details>
+            <button class="button button--quiet map-resume-button" type="button" data-action="open-resume">{{ resume.ui.open_full_resume }}</button>
+        </section>
+
+        <section id="pause-menu" class="pause-menu glass-panel" aria-labelledby="pause-title" aria-hidden="true">
+            <span class="panel-kicker">{{ resume.ui.system_menu }}</span>
+            <h2 id="pause-title">{{ resume.ui.paused }}</h2>
+            <div class="pause-menu__actions">
+                <button id="resume-game" class="button button--primary" type="button">{{ resume.ui.continue }}</button>
+                <button id="reset-position" class="button button--quiet" type="button">{{ resume.ui.reset_position }}</button>
+                <button id="quality-toggle" class="button button--quiet" type="button">{{ resume.ui.quality }}: <span>Auto</span></button>
+                <button id="sound-toggle" class="button button--quiet" type="button">{{ resume.ui.sound }}: <span>{{ resume.ui.off }}</span></button>
+                <button class="button button--quiet" type="button" data-action="show-onboarding">{% if language_code == 'fa' %}راهنمای کنترل و نقشه{% else %}Controls & map guide{% endif %}</button>
+                <button class="button button--text" type="button" data-action="open-resume">{{ resume.ui.classic_resume }}</button>
+            </div>
+        </section>
+
+        <div id="mobile-controls" class="mobile-controls" aria-label="{{ resume.ui.touch_controls }}" hidden>
+            <div id="joystick" class="joystick on-foot-control" aria-label="{{ resume.ui.move }}">
+                <span class="joystick__arrow joystick__arrow--up" aria-hidden="true">▲</span>
+                <span class="joystick__arrow joystick__arrow--right" aria-hidden="true">▶</span>
+                <span class="joystick__arrow joystick__arrow--down" aria-hidden="true">▼</span>
+                <span class="joystick__arrow joystick__arrow--left" aria-hidden="true">◀</span>
+                <i id="joystick-knob"></i>
+            </div>
+            <div id="look-zone" class="look-zone" aria-label="{{ resume.ui.look }}"></div>
+            <button id="touch-interact" class="touch-button touch-button--interact on-foot-control" type="button" data-game-action="interact"><span aria-hidden="true">⚡</span><small>{{ resume.ui.interact }}</small></button>
+            <button id="touch-auto" class="touch-button touch-button--auto on-foot-control" type="button" data-game-action="auto-walk"><span aria-hidden="true">»</span><small>{{ resume.ui.comfort_walk }}</small></button>
+            <button id="touch-map" class="touch-button touch-button--map mobile-map-control" type="button" data-game-action="map"><span aria-hidden="true">⌖</span><small>{% if language_code == 'fa' %}نقشه{% else %}MAP{% endif %}</small></button>
+            <button id="touch-jump" class="touch-button touch-button--jump on-foot-control" type="button" data-game-action="jump" data-ui-bridge="true"><span aria-hidden="true">↥</span><small>{% if language_code == 'fa' %}پرش{% else %}JUMP{% endif %}</small></button>
+            <button id="touch-boost" class="touch-button touch-button--boost on-foot-control" type="button" data-game-action="boost" data-ui-bridge="true"><span aria-hidden="true">»</span><small>{% if language_code == 'fa' %}شتاب{% else %}BOOST{% endif %}</small></button>
+            <button id="touch-rush" class="touch-button touch-button--rush on-foot-control" type="button" data-game-action="career-rush" data-ui-bridge="true"><span aria-hidden="true">⚡</span><small>CAREER RUSH</small></button>
+
+            <div id="mobile-vehicle-controls" class="mobile-vehicle-controls" aria-label="{% if language_code == 'fa' %}کنترل خودرو{% else %}Vehicle controls{% endif %}" aria-hidden="true">
+                <div class="vehicle-steering" aria-label="{% if language_code == 'fa' %}فرمان{% else %}Steering{% endif %}">
+                    <button id="vehicle-steer-left" type="button" data-game-action="vehicle-steer-left" data-game-hold="true" data-ui-bridge="true" aria-label="{% if language_code == 'fa' %}فرمان چپ{% else %}Steer left{% endif %}">‹</button>
+                    <span aria-hidden="true">◉</span>
+                    <button id="vehicle-steer-right" type="button" data-game-action="vehicle-steer-right" data-game-hold="true" data-ui-bridge="true" aria-label="{% if language_code == 'fa' %}فرمان راست{% else %}Steer right{% endif %}">›</button>
+                </div>
+                <div class="vehicle-pedals">
+                    <button id="vehicle-brake" class="vehicle-pedal vehicle-pedal--brake" type="button" data-game-action="vehicle-brake" data-game-hold="true" data-ui-bridge="true"><span aria-hidden="true">▰</span><small>{% if language_code == 'fa' %}ترمز{% else %}BRAKE{% endif %}</small></button>
+                    <button id="vehicle-throttle" class="vehicle-pedal vehicle-pedal--throttle" type="button" data-game-action="vehicle-throttle" data-game-hold="true" data-ui-bridge="true"><span aria-hidden="true">▲</span><small>{% if language_code == 'fa' %}گاز{% else %}DRIVE{% endif %}</small></button>
+                </div>
+                <div class="vehicle-mobile-actions">
+                    <button id="touch-vehicle-camera" type="button" data-action="camera-toggle" data-game-action="camera-toggle" data-ui-bridge="true"><span aria-hidden="true">◉</span><small>{% if language_code == 'fa' %}دوربین{% else %}CAMERA{% endif %}</small></button>
+                    <button id="touch-vehicle-exit" type="button" data-action="exit-vehicle" data-game-action="exit-vehicle" data-ui-bridge="true"><span aria-hidden="true">↗</span><small>{% if language_code == 'fa' %}خروج{% else %}EXIT{% endif %}</small></button>
+                </div>
+            </div>
+        </div>
+
+        <section id="onboarding-overlay" class="onboarding" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" aria-describedby="onboarding-description" aria-hidden="true" hidden>
+            <div class="onboarding__backdrop" aria-hidden="true"></div>
+            <div class="onboarding__card">
+                <header class="onboarding__header">
+                    <div><span class="panel-kicker">{% if language_code == 'fa' %}آموزش سریع شهر{% else %}CITY QUICK START{% endif %}</span><h2 id="onboarding-title">{% if language_code == 'fa' %}کنترل شهر دست توست{% else %}The city is yours to control{% endif %}</h2></div>
+                    <button id="onboarding-skip" class="button button--text button--compact" type="button">{% if language_code == 'fa' %}رد کردن آموزش{% else %}Skip tutorial{% endif %}</button>
+                </header>
+                <p id="onboarding-description" class="onboarding__description">{% if language_code == 'fa' %}پنج کنترل اصلی را یاد بگیر؛ هر زمان خواستی با دکمه «؟» دوباره این راهنما را باز کن.{% else %}Learn the five essentials. Reopen this guide any time with the “?” button.{% endif %}</p>
+
+                <div class="onboarding__viewport">
+                    <article class="onboarding-step is-active" data-onboarding-step="0" data-control="move">
+                        <span class="onboarding-step__number">01</span><span class="onboarding-step__visual" aria-hidden="true"><kbd>W</kbd><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><i class="touch-stick-demo"></i></span>
+                        <div><small>{% if language_code == 'fa' %}حرکت{% else %}MOVE{% endif %}</small><h3>{% if language_code == 'fa' %}در خیابان‌ها حرکت کن{% else %}Move through the streets{% endif %}</h3><p>{% if language_code == 'fa' %}دسکتاپ: WASD یا جهت‌ها. موبایل و تبلت: جوی‌استیک سمت چپ.{% else %}Desktop: WASD or arrow keys. Mobile and tablet: use the left joystick.{% endif %}</p></div>
+                    </article>
+                    <article class="onboarding-step" data-onboarding-step="1" data-control="look" hidden>
+                        <span class="onboarding-step__number">02</span><span class="onboarding-step__visual" aria-hidden="true"><i class="look-demo">↔</i></span>
+                        <div><small>{% if language_code == 'fa' %}نگاه کردن{% else %}LOOK{% endif %}</small><h3>{% if language_code == 'fa' %}محیط را آزادانه ببین{% else %}Look around freely{% endif %}</h3><p>{% if language_code == 'fa' %}دسکتاپ: کلیک و حرکت ماوس. موبایل: سمت خالی صفحه را بکش.{% else %}Desktop: click, then move the mouse. Mobile: drag across the open side of the screen.{% endif %}</p></div>
+                    </article>
+                    <article class="onboarding-step" data-onboarding-step="2" data-control="jump" hidden>
+                        <span class="onboarding-step__number">03</span><span class="onboarding-step__visual" aria-hidden="true"><kbd>SPACE</kbd><i class="jump-demo">↥</i></span>
+                        <div><small>{% if language_code == 'fa' %}پرش و پارکور{% else %}JUMP & PARKOUR{% endif %}</small><h3>{% if language_code == 'fa' %}به پشت‌بام‌ها برس{% else %}Reach the rooftops{% endif %}</h3><p>{% if language_code == 'fa' %}با Space یا دکمه پرش از موانع، رمپ‌ها و مسیرهای پشت‌بام عبور کن.{% else %}Use Space or the jump button to clear obstacles, ramps and rooftop routes.{% endif %}</p></div>
+                    </article>
+                    <article class="onboarding-step" data-onboarding-step="3" data-control="interact" hidden>
+                        <span class="onboarding-step__number">04</span><span class="onboarding-step__visual" aria-hidden="true"><kbd>E</kbd><i class="interact-demo">⚡</i></span>
+                        <div><small>{% if language_code == 'fa' %}تعامل{% else %}INTERACT{% endif %}</small><h3>{% if language_code == 'fa' %}مرحله‌ها و وسایل را فعال کن{% else %}Activate stages and vehicles{% endif %}</h3><p>{% if language_code == 'fa' %}برای تعامل E را بزن. در دسکتاپ F برای ورود/خروج خودرو و C برای دوربین است؛ موبایل دکمه‌های مخصوص دارد.{% else %}Press E to interact. On desktop, use F to enter/exit a vehicle and C for its camera; mobile has dedicated controls.{% endif %}</p></div>
+                    </article>
+                    <article class="onboarding-step" data-onboarding-step="4" data-control="map" hidden>
+                        <span class="onboarding-step__number">05</span><span class="onboarding-step__visual onboarding-step__visual--map" aria-hidden="true"><kbd>M</kbd><i>⌖</i></span>
+                        <div><small>{% if language_code == 'fa' %}نقشه شهر{% else %}CITY MAP{% endif %}</small><h3>{% if language_code == 'fa' %}هیچ‌وقت مسیر را گم نکن{% else %}Never lose your route{% endif %}</h3><p>{% if language_code == 'fa' %}روی دسکتاپ M را بزن؛ روی موبایل دکمه بزرگ «نقشه» پایین صفحه است. مقصد و سفر سریع را از آنجا انتخاب کن.{% else %}Press M on desktop. On mobile, use the large MAP button near the bottom. Choose destinations and fast travel there.{% endif %}</p></div>
+                    </article>
+                    <article class="onboarding-step" data-onboarding-step="5" data-control="corridor" hidden>
+                        <span class="onboarding-step__number">06</span><span class="onboarding-step__visual onboarding-step__visual--corridor" aria-hidden="true"><i class="corridor-demo"><b></b><b></b><b></b></i><kbd>L</kbd></span>
+                        <div><small>{{ resume.ui.light_corridor }}</small><h3>{% if language_code == 'fa' %}از شروع رزومه تا پایان گم نمی‌شوی{% else %}Stay oriented from start to finish{% endif %}</h3><p>{% if language_code == 'fa' %}از دروازه «شروع رزومه» وارد راهروی نور شو. مسیر، مرحله بعد را به‌ترتیب معرفی می‌کند؛ هر زمان خواستی با L یا دکمه راهرو خاموشش کن و آزادانه شهر را بگرد.{% else %}Enter the light corridor at the “Resume Start” gateway. It introduces each stage in order; press L or use the route button whenever you want to hide it and explore freely.{% endif %}</p></div>
+                    </article>
+                </div>
+
+                <footer class="onboarding__footer">
+                    <div id="onboarding-progress" class="onboarding__progress" aria-label="{% if language_code == 'fa' %}مرحله آموزش{% else %}Tutorial progress{% endif %}"><i class="is-active"></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="onboarding__actions"><button id="onboarding-prev" class="button button--quiet" type="button" disabled>{% if language_code == 'fa' %}قبلی{% else %}Previous{% endif %}</button><button id="onboarding-next" class="button button--primary" type="button"><span data-next-label>{% if language_code == 'fa' %}بعدی{% else %}Next{% endif %}</span><span data-finish-label hidden>{% if language_code == 'fa' %}شروع بازی{% else %}Start playing{% endif %}</span></button></div>
+                </footer>
+            </div>
+        </section>
+
+        <section id="webgl-fallback" class="fallback-card" hidden>
+            <span class="panel-kicker">{{ resume.ui.compatibility_mode }}</span>
+            <h2>{{ resume.ui.webgl_unavailable }}</h2>
+            <p>{{ resume.ui.webgl_fallback_body }}</p>
+            <button class="button button--primary" type="button" data-action="open-resume">{{ resume.ui.open_full_resume }}</button>
+        </section>
+    </main>
+
+    <aside id="classic-resume" class="resume-panel" role="region" aria-labelledby="resume-title" aria-hidden="false">
+        <div class="resume-panel__backdrop" data-action="close-resume"></div>
+        <div class="resume-panel__surface">
+            <header class="resume-toolbar">
+                <div class="resume-toolbar__identity">
+                    <span class="brand__mark" aria-hidden="true">PT</span>
+                    <div>
+                        <strong id="resume-title">{{ resume.ui.classic_resume }}</strong>
+                        <small>{{ resume.ui.complete_bilingual_profile }}</small>
+                    </div>
+                </div>
+                <div class="resume-toolbar__actions">
+                    <button class="button button--quiet button--compact" type="button" data-action="share-resume">{{ resume.ui.share }}</button>
+                    <button class="icon-button" type="button" data-action="close-resume" aria-label="{{ resume.ui.close }}">×</button>
+                </div>
+            </header>
+
+            <div class="resume-layout">
+                <nav class="resume-toc" aria-label="{{ resume.ui.resume_sections }}">
+                    <span class="resume-toc__label">{{ resume.ui.contents }}</span>
+                    <a href="#resume-about">01 <span>{{ resume.ui.about }}</span></a>
+                    <a href="#resume-skills">02 <span>{{ resume.ui.skills }}</span></a>
+                    <a href="#resume-experience">03 <span>{{ resume.ui.experience }}</span></a>
+                    <a href="#resume-projects">04 <span>{{ resume.ui.projects }}</span></a>
+                    <a href="#resume-research">05 <span>{{ resume.ui.research }}</span></a>
+                    <a href="#resume-education">06 <span>{{ resume.ui.education }}</span></a>
+                    <a href="#resume-contact">07 <span>{{ resume.ui.contact }}</span></a>
+                </nav>
+
+                <article class="resume-document">
+                    <header id="resume-about" class="resume-hero resume-anchor">
+                        <div class="resume-hero__monogram" aria-hidden="true"><span>E</span><span>G</span></div>
+                        <div class="resume-hero__copy">
+                            <span class="section-kicker">{{ resume.profile.kicker }}</span>
+                            <h1>{{ resume.profile.name }}</h1>
+                            <p class="resume-hero__role">{{ resume.profile.title }}</p>
+                            <p class="resume-hero__summary">{{ resume.profile.summary }}</p>
+                            <ul class="identity-facts" aria-label="{{ resume.ui.personal_details }}">
+                                <li><span>{{ resume.ui.military_status }}</span><strong>{{ resume.profile.military_status }}</strong></li>
+                                {% for language in resume.languages %}
+                                    <li><span>{% if language.native %}{{ resume.ui.mother_tongue }}{% else %}{{ resume.ui.language }}{% endif %}</span><strong>{{ language.name }}</strong></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </header>
+
+                    <section class="resume-metrics" aria-label="{{ resume.ui.highlights }}">
+                        {% for stat in resume.stats %}
+                            <div><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div>
+                        {% endfor %}
+                    </section>
+
+                    <section id="resume-skills" class="resume-section resume-anchor">
+                        <div class="section-heading">
+                            <span class="section-index">02</span>
+                            <div><span class="section-kicker">{{ resume.ui.capability_map }}</span><h2>{{ resume.ui.skills }}</h2></div>
+                        </div>
+                        <div class="skill-groups">
+                            {% for group in resume.skills %}
+                                <article class="skill-card">
+                                    <span class="skill-card__index">0{{ forloop.counter }}</span>
+                                    <h3>{{ group.title }}</h3>
+                                    <ul>
+                                        {% for skill in group.items %}
+                                            <li>
+                                                {{ skill.name|default:skill }}
+                                                {% if skill.level %}<small class="skill-level">{{ skill.level }}</small>{% endif %}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+
+                    <section id="resume-experience" class="resume-section resume-anchor">
+                        <div class="section-heading">
+                            <span class="section-index">03</span>
+                            <div><span class="section-kicker">{{ resume.ui.field_history }}</span><h2>{{ resume.ui.experience }}</h2></div>
+                        </div>
+                        <div class="timeline">
+                            {% for job in resume.experience %}
+                                <article class="timeline-item">
+                                    <div class="timeline-item__rail"><span></span></div>
+                                    <div class="timeline-item__content">
+                                        <div class="timeline-item__meta"><time>{{ job.period }}</time><span>{{ job.company }}</span></div>
+                                        <h3>{{ job.role }}</h3>
+                                        <p>{{ job.summary }}</p>
+                                        {% if job.highlights %}
+                                            <ul class="bullet-list">
+                                                {% for highlight in job.highlights %}<li>{{ highlight }}</li>{% endfor %}
+                                            </ul>
+                                        {% endif %}
+                                        <div class="tag-list">{% for tag in job.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+                                    </div>
+                                </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+
+                    <section id="resume-projects" class="resume-section resume-anchor">
+                        <div class="section-heading">
+                            <span class="section-index">04</span>
+                            <div><span class="section-kicker">{{ resume.ui.selected_builds }}</span><h2>{{ resume.ui.projects }}</h2></div>
+                        </div>
+                        <div class="project-grid">
+                            {% for project in resume.projects %}
+                                <article id="project-{{ project.id }}" class="project-card{% if project.featured %} project-card--featured{% endif %}">
+                                    <div class="project-card__top">
+                                        <span>{{ project.type }}</span>
+                                        <span class="project-card__number">{{ forloop.counter|stringformat:'02d' }}</span>
+                                    </div>
+                                    <h3>{{ project.title }}</h3>
+                                    <p>{{ project.summary }}</p>
+                                    <div class="tag-list">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+                                    <div class="project-card__actions">
+                                        <button class="project-cinema-trigger" type="button" data-action="open-project-cinema" data-project-id="{{ project.id }}"><span aria-hidden="true">▶</span>{{ resume.ui.watch_project_film }}</button>
+                                        {% if project.url %}<a class="text-link" href="{{ project.url }}" target="_blank" rel="noopener">{{ resume.ui.open_project }} <span aria-hidden="true">↗</span></a>{% endif %}
+                                    </div>
+                                </article>
+                            {% endfor %}
+                        </div>
+                    </section>
+
+                    <section id="resume-research" class="resume-section resume-anchor">
+                        <div class="section-heading">
+                            <span class="section-index">05</span>
+                            <div><span class="section-kicker">{{ resume.ui.research_record }}</span><h2>{{ resume.ui.publication }}</h2></div>
+                        </div>
+                        <article class="publication-card">
+                            <div class="publication-card__signal" aria-hidden="true"><i></i><i></i><i></i></div>
+                            <div class="publication-card__body">
+                                <span class="publication-card__status">{{ resume.publication.status }} · {{ resume.publication.date }}</span>
+                                <h3>{{ resume.publication.title }}</h3>
+                                <p class="publication-card__authors">{{ resume.publication.authors|join:', ' }}</p>
+                                <p>{{ resume.publication.summary }}</p>
+                                <div class="publication-metrics">
+                                    {% for metric in resume.publication.metrics %}<span><strong>{{ metric.value }}</strong>{{ metric.label }}</span>{% endfor %}
+                                </div>
+                                <a class="button button--quiet button--compact" href="{{ resume.publication.link }}" target="_blank" rel="noopener">{{ resume.ui.read_on_arxiv }} <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                    </section>
+
+                    <section id="resume-education" class="resume-section resume-anchor">
+                        <div class="section-heading">
+                            <span class="section-index">06</span>
+                            <div><span class="section-kicker">{{ resume.ui.academic_path }}</span><h2>{{ resume.ui.education }}</h2></div>
+                        </div>
+                        <div class="education-grid">
+                            {% for item in resume.education %}
+                                <article><span class="education-grid__mark" aria-hidden="true">{{ forloop.counter|stringformat:'02d' }}</span><h3>{{ item.degree }}</h3><p>{{ item.institution }}</p>{% if item.details %}<small>{{ item.details }}</small>{% endif %}</article>
+                            {% endfor %}
+                        </div>
+                        <div class="language-card">
+                            <span>{{ resume.ui.language }}</span>
+                            {% for language in resume.languages %}<div><strong>{{ language.name }}</strong><p>{{ language.description }}</p></div>{% endfor %}
+                        </div>
+                    </section>
+
+                    <section id="resume-contact" class="resume-section resume-contact resume-anchor">
+                        <span class="section-kicker">{{ resume.ui.contact }}</span>
+                        <h2>{{ resume.ui.contact_heading }}</h2>
+                        <p>{{ resume.ui.contact_body }}</p>
+                        {% if resume.contact.email or resume.contact.phone %}
+                            <div class="contact-actions">
+                                {% if resume.contact.email %}<a class="button button--primary" href="mailto:{{ resume.contact.email }}">{{ resume.contact.email }}</a>{% endif %}
+                                {% if resume.contact.phone %}<a class="button button--quiet" href="{{ resume.contact.phone_link }}" dir="ltr">{{ resume.contact.phone }}</a>{% endif %}
+                            </div>
+                        {% endif %}
+                    </section>
+
+                    <footer class="resume-footer">
+                        {% if resume.meta.domain %}<span>{{ resume.meta.domain }}</span>{% endif %}
+                        <span>{{ resume.ui.built_as_world }}</span>
+                    </footer>
+                </article>
+            </div>
+        </div>
+    </aside>
+
+    <section id="project-cinema" class="project-cinema" role="dialog" aria-modal="true" aria-labelledby="project-cinema-title" aria-describedby="project-cinema-note" aria-hidden="true" hidden>
+        <div class="project-cinema__backdrop" data-action="close-project-cinema"></div>
+        <div class="project-cinema__screen">
+            <header class="project-cinema__header">
+                <div><span class="project-cinema__kicker">{{ resume.ui.cinema_kicker }}</span><h2 id="project-cinema-title"></h2></div>
+                <button class="project-cinema__close" type="button" data-action="close-project-cinema" aria-label="{{ resume.ui.cinema_close }}">×</button>
+            </header>
+            <div id="project-cinema-stage" class="project-cinema__stage" data-cinema-project="demo-project-1">
+                <div class="cinema-frame" aria-hidden="true">
+                    <canvas id="project-cinema-canvas" class="cinema-frame__canvas" width="1280" height="720"></canvas>
+                    <div class="cinema-frame__glass"></div>
+                    <div class="cinema-frame__hud">
+                        <span id="project-cinema-shot">SHOT 01</span>
+                        <span id="project-cinema-environment">LIVE SIMULATION</span>
+                    </div>
+                    <span class="cinema-frame__record"><i></i> 60 SEC</span>
+                </div>
+                <aside class="project-cinema__copy" aria-live="polite">
+                    <div class="project-cinema__scene-meta">
+                        <span id="project-cinema-scene-kicker"></span>
+                        <span id="project-cinema-scene-count" class="project-cinema__scene-count">01 / 05</span>
+                    </div>
+                    <h3 id="project-cinema-scene-title"></h3>
+                    <p id="project-cinema-scene-body"></p>
+                    <div id="project-cinema-tags" class="project-cinema__tags"></div>
+                </aside>
+            </div>
+            <footer class="project-cinema__footer">
+                <div class="project-cinema__timeline">
+                    <input id="project-cinema-scrubber" type="range" min="0" max="60000" step="100" value="0" aria-label="{% if language_code == 'fa' %}خط زمان فیلم{% else %}Film timeline{% endif %}">
+                    <div class="project-cinema__time"><span id="project-cinema-current-time">00:00</span><span>01:00</span></div>
+                </div>
+                <div class="project-cinema__controls">
+                    <button id="project-cinema-play" type="button"><span aria-hidden="true">Ⅱ</span><strong data-play-label="{{ resume.ui.cinema_play }}" data-pause-label="{{ resume.ui.cinema_pause }}">{{ resume.ui.cinema_pause }}</strong></button>
+                    <button id="project-cinema-restart" type="button"><span aria-hidden="true">↻</span><strong>{{ resume.ui.cinema_restart }}</strong></button>
+                    <a id="project-cinema-link" href="#" target="_blank" rel="noopener" hidden>{{ resume.ui.open_project }} <span aria-hidden="true">↗</span></a>
+                </div>
+                <p id="project-cinema-note">{{ resume.ui.cinema_factual_note }}</p>
+            </footer>
+        </div>
+    </section>
+
+    <noscript>
+        <style>
+            body { overflow: auto !important; }
+            .topbar, .game-shell { display: none !important; }
+            #classic-resume { display: block; position: static; opacity: 1; visibility: visible; transform: none; }
+            #classic-resume .resume-panel__backdrop, #classic-resume .resume-toolbar__actions { display: none; }
+            #classic-resume .resume-panel__surface { position: static; height: auto; transform: none; }
+            #classic-resume .resume-layout, #classic-resume .resume-document { height: auto; overflow: visible; }
+        </style>
+    </noscript>
+
+    {{ resume|json_script:"resume-data" }}
+    <script id="cinema-asset-data" type="application/json">{
+        "demo-project-1": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-2": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-3": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-4": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-5": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-6": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-7": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-8": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-9": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-10": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-11": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-12": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-13": "{% static 'portfolio/assets/world-campus-v2.png' %}",
+        "demo-project-14": "{% static 'portfolio/assets/world-campus-v2.png' %}"
+    }</script>
+    <script src="{% static 'portfolio/js/cinema.js' %}" defer></script>
+    <script src="{% static 'portfolio/js/site.js' %}" defer></script>
+    <script id="world-module" type="module" src="{% static 'portfolio/js/world.js' %}"></script>
+</body>
+</html>

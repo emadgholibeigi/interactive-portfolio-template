@@ -1,0 +1,137 @@
+/*
+ * Loaded after site.css so the real-time Canvas stage wins over the legacy
+ * no-JS cinema fallback without specificity tricks.
+ */
+.project-cinema__screen {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(1320px, calc(100vw - 36px));
+}
+
+.project-cinema__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(280px, .72fr);
+    align-items: stretch;
+    gap: clamp(18px, 2vw, 30px);
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: clamp(18px, 2.2vw, 30px);
+    background: #eaf7f9;
+    color: #153f4c;
+}
+
+.project-cinema__stage::before { display: none; }
+.project-cinema__stage::after { z-index: 14; height: 5px; }
+
+.cinema-frame {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+.project-cinema__copy {
+    position: relative;
+    z-index: 2;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(18px, 2.2vw, 29px);
+    border-color: rgba(8,111,143,.15);
+    background: rgba(255,255,255,.96);
+    color: #153f4c;
+    box-shadow: 0 17px 36px rgba(17,79,95,.14), inset 0 1px #fff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.project-cinema__scene-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.project-cinema__copy > .project-cinema__scene-meta > span:first-child { color: #078aaf; font-size: 12px; }
+.project-cinema__copy h3 { color: #123e4c; font-size: clamp(23px, 2.7vw, 37px); text-shadow: none; }
+.project-cinema__copy p { color: #496971; font-size: clamp(14px, 1.15vw, 17px); line-height: 1.78; }
+.project-cinema__tags span { border-color: rgba(8,138,175,.18); background: rgba(8,138,175,.07); color: #17677d; font-size: 11px; }
+
+.project-cinema__scene-count {
+    position: static;
+    z-index: auto;
+    flex: 0 0 auto;
+    border-color: rgba(8,138,175,.18);
+    background: #eaf7f9;
+    color: #245d6b;
+    box-shadow: none;
+}
+
+.project-cinema__stage.is-scene-changing .project-cinema__copy {
+    animation: cinemaCaptionCut 560ms cubic-bezier(.17,.82,.23,1) both;
+}
+
+@media screen and (max-width: 900px) {
+    .project-cinema__screen { width: min(1080px, calc(100vw - 24px)); }
+    .project-cinema__stage { grid-template-columns: minmax(0, 1.45fr) minmax(240px, .75fr); gap: 16px; padding: 16px; }
+    .project-cinema__copy { padding: 17px; }
+    .project-cinema__copy h3 { font-size: clamp(21px, 3.6vw, 30px); }
+    .project-cinema__copy p { font-size: 13px; line-height: 1.66; }
+}
+
+@media screen and (max-width: 680px) {
+    .project-cinema__screen { width: 100%; }
+
+    .project-cinema__stage {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        align-content: start;
+        gap: 0;
+        width: 100%;
+        height: auto;
+        aspect-ratio: auto;
+        min-height: 0;
+        padding: 0 0 24px;
+        background: #f4fbfc;
+    }
+
+    .project-cinema__copy {
+        position: relative;
+        inset: auto;
+        z-index: 6;
+        grid-row: 2;
+        width: auto;
+        margin: 12px 11px 0;
+        padding: 15px 16px;
+        border-color: rgba(8,111,143,.15);
+        border-radius: 18px;
+        background: rgba(255,255,255,.96);
+        color: #153f4c;
+        box-shadow: 0 17px 36px rgba(17,79,95,.14), inset 0 1px #fff;
+    }
+
+    .project-cinema__copy h3 { margin: 7px 0 8px; color: #123e4c; font-size: clamp(21px, 6vw, 27px); text-shadow: none; }
+    .project-cinema__copy p { color: #496971; font-size: 13px; line-height: 1.68; -webkit-line-clamp: 4; }
+    .project-cinema__tags span { border-color: rgba(8,138,175,.18); background: rgba(8,138,175,.07); color: #17677d; font-size: 10px; }
+    .project-cinema__scene-count { background: #eaf7f9; color: #245d6b; }
+}
+
+@media screen and (pointer: coarse) and (orientation: landscape) and (max-height: 620px) {
+    .project-cinema__stage { display: grid; height: auto; padding: 14px; background: #eaf7f9; }
+    .project-cinema__copy {
+        position: relative;
+        inset: auto;
+        width: auto;
+        margin: 0;
+        padding: 12px 14px;
+        border-color: rgba(8,111,143,.15);
+        background: rgba(255,255,255,.96);
+    }
+    .project-cinema__copy h3 { color: #123e4c; font-size: 19px; text-shadow: none; }
+    .project-cinema__copy p { color: #496971; font-size: 11px; }
+    .project-cinema__tags span { border-color: rgba(8,138,175,.18); background: rgba(8,138,175,.07); color: #17677d; }
+}
